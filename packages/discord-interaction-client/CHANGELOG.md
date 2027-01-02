@@ -1,5 +1,11 @@
 # @hiyocord/discord-interaction-client
 
+## 0.6.1
+
+### Patch Changes
+
+- [#245](https://github.com/hiyocord/hiyocord-packages/pull/245) [`7b95a80`](https://github.com/hiyocord/hiyocord-packages/commit/7b95a809b8b3a738f78734cd8e65eaed3da29045) Thanks [@kurages](https://github.com/kurages)! - 依存関係を更新する。`@hiyocord/tsconfig` は `@cloudflare/workers-types` 5とVitest 5を使う。`@hiyocord/discord-interaction-client` の型定義に、利用者側で解決できないインポートが残る問題を直す。
+
 ## 0.6.0
 
 ### Minor Changes
