@@ -1,5 +1,17 @@
 # @hiyocord/discord-interaction-client
 
+## 0.6.2
+
+### Patch Changes
+
+- [#247](https://github.com/hiyocord/hiyocord-packages/pull/247) [`74150e1`](https://github.com/hiyocord/hiyocord-packages/commit/74150e1dd2aeac2bf4a0534918af7ddc67ba9b8e) Thanks [@kurages](https://github.com/kurages)! - 0.6.0の不具合を直す。
+  
+  - `SimpleInteractionHandlerResolver` が、メッセージコンポーネントとモーダルを処理しない
+  - ハンドラーで `getOption` や `getRole` などを呼び出すとエラーになる
+  - Pingの応答の形式が正しくない
+  
+  `createMessageComponent`、`createModal`、`createMessageCommand`、`createUserCommand` でも、環境変数の型を指定できるようにする。
+
 ## 0.6.1
 
 ### Patch Changes
