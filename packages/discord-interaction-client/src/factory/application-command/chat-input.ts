@@ -3,10 +3,15 @@ import type { ApplicationCommandMetadata } from "../../metadata/application-comm
 import type {
   APIApplicationCommandOption,
   ApplicationCommandOptionType,
+  ApplicationCommandType,
 } from "discord-api-types/v10";
 import { InteractionType } from "discord-api-types/v10";
 import type { ChatInputApplicationCommandHandler } from "../../handler/application-command";
-import type { ApplicationCommandOption } from "../../wrapper";
+import type {
+  ApplicationCommandInteractionByType,
+  ApplicationCommandOption,
+} from "../../wrapper";
+import { createChatInputApplicationCommandInteractionWrapper } from "../../wrapper";
 import type { BlankEnv } from "../../types";
 import type { InteractionDefinition } from "../../handler/registry/registry";
 
@@ -51,8 +56,14 @@ export class ChatInputApplicationCommandFactory<
     return {
       type: InteractionType.ApplicationCommand,
       metadata: this.metadata,
-      handler,
-    } satisfies InteractionDefinition<InteractionType.ApplicationCommand>;
+      handler: (component, context) =>
+        handler(
+          createChatInputApplicationCommandInteractionWrapper<Option>(
+            component as ApplicationCommandInteractionByType<ApplicationCommandType.ChatInput>,
+          ),
+          context,
+        ),
+    } satisfies InteractionDefinition<InteractionType.ApplicationCommand, Env>;
   }
 }
 

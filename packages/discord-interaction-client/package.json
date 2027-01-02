@@ -23,7 +23,7 @@
   },
   "scripts": {
     "build": "vite build",
-    "test": "true",
+    "test": "vitest run",
     "eslint": "eslint -c ../../eslint.config.ts \"src/**/*.{ts,tsx}\""
   },
   "dependencies": {

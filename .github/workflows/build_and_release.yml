@@ -21,6 +21,8 @@ jobs:
       - run: npm install
       - name: build
         run: npm run build
+      - name: test
+        run: npm run test
       - uses: actions/cache/save@v6
         with:
           path: packages/**/dist
@@ -51,29 +53,6 @@ jobs:
         run: npm run lint
       - name: check
         run: npm run eslint:fix
-
-  # TODO テストコード書く
-  # test:
-  #   needs:
-  #     - build
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v6
-  #     - uses: actions/setup-node@v6
-  #       with:
-  #         node-version: 22
-  #     - uses: actions/cache@v5
-  #       with:
-  #         path: "**/node_modules"
-  #         key: prd-${{ hashFiles('**/package-lock.json') }}
-  #     - uses: actions/cache/restore@v5
-  #       with:
-  #         path: packages/**/dist
-  #         key: dist-${{ github.sha }}
-  #     - name: Install only production dependencies
-  #       run: npm install --production
-  #     - name: test
-  #       run: npm run test
 
   publish:
     needs:

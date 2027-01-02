@@ -4,6 +4,9 @@ import { InteractionType } from "discord-api-types/v10";
 import type { InteractionDefinition } from "../../handler/registry/registry";
 import type { UserApplicationCommandHandler } from "../../handler/application-command";
 import type { BlankEnv } from "../../types";
+import type { ApplicationCommandType } from "discord-api-types/v10";
+import type { ApplicationCommandInteractionByType } from "../../wrapper";
+import { createUserApplicationCommandInteractionWrapper } from "../../wrapper";
 
 export class UserApplicationCommandFactory<Env extends BlankEnv> {
   constructor(private metadata: ApplicationCommandMetadata) {}
@@ -23,13 +26,22 @@ export class UserApplicationCommandFactory<Env extends BlankEnv> {
     return {
       type: InteractionType.ApplicationCommand,
       metadata: this.metadata,
-      handler,
-    } satisfies InteractionDefinition<InteractionType.ApplicationCommand>;
+      handler: (component, context) =>
+        handler(
+          createUserApplicationCommandInteractionWrapper(
+            component as ApplicationCommandInteractionByType<ApplicationCommandType.User>,
+          ),
+          context,
+        ),
+    } satisfies InteractionDefinition<InteractionType.ApplicationCommand, Env>;
   }
 }
 
-export const createUserCommand = (name: string, description: string) => {
-  return new UserApplicationCommandFactory({
+export const createUserCommand = <Env extends BlankEnv = BlankEnv>(
+  name: string,
+  description: string,
+) => {
+  return new UserApplicationCommandFactory<Env>({
     type: InteractionType.ApplicationCommand,
     name,
     description,
