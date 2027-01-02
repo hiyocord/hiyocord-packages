@@ -1,8 +1,8 @@
-import { InteractionType } from "discord-api-types/v10";
-import { ApplicationCommandMetadata } from "./application-command";
-import { ApplicationCommandAutocompleteMetadata } from "./autocomplete";
-import { MessageComponentMetadata } from "./message-component";
-import { ModalSubmitMetadata } from "./modal-submit";
+import type { InteractionType } from "discord-api-types/v10";
+import type { ApplicationCommandMetadata } from "./application-command";
+import type { ApplicationCommandAutocompleteMetadata } from "./autocomplete";
+import type { MessageComponentMetadata } from "./message-component";
+import type { ModalSubmitMetadata } from "./modal-submit";
 
 export * from "./application-command";
 export * from "./autocomplete";

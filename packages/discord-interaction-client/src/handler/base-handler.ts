@@ -10,11 +10,11 @@ import type {
   BlankEnv,
   InteractionResponse,
   InteractionResponseForResponseType,
-} from "types";
+} from "../types";
 import type {
   FollowupMessageUpdateBuilder,
   FollowupReplyBuilder,
-} from "response-builder";
+} from "../response-builder";
 
 export type BaseInteractionHandler<
   Type extends InteractionType = InteractionType,

@@ -49,7 +49,9 @@ export type InteractionResponseForResponseType<
 > = APIInteractionResponse & { type: T };
 
 export type InteractionResponse = {
-  [K in keyof AllowedInteractionResponseTypes]: AllowedInteractionResponseTypes[K] extends infer R
+  [
+    K in keyof AllowedInteractionResponseTypes
+  ]: AllowedInteractionResponseTypes[K] extends infer R
     ? R extends InteractionResponseType
       ? InteractionResponseForResponseType<R>
       : never
