@@ -3,14 +3,7 @@ import { Client } from "openapi-fetch";
 import { mergeShortcuts, Shortcut } from "./shortcut";
 
 type Method =
-  | "GET"
-  | "PUT"
-  | "POST"
-  | "DELETE"
-  | "OPTIONS"
-  | "HEAD"
-  | "PATCH"
-  | "TRACE";
+  "GET" | "PUT" | "POST" | "DELETE" | "OPTIONS" | "HEAD" | "PATCH" | "TRACE";
 
 type ToLowerKeys<T> = {
   [K in keyof T as Lowercase<string & K>]: T[K];

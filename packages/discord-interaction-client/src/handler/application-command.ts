@@ -11,7 +11,7 @@ import type {
   ChatInputApplicationCommandInteractionWrapper,
   MessageApplicationCommandInteractionWrapper,
   UserApplicationCommandInteractionWrapper,
-} from "wrapper/application-command";
+} from "../wrapper/application-command";
 import type { BlankEnv } from "../types";
 
 export type ApplicationCommandHandler<

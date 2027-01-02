@@ -2,7 +2,7 @@
   "extends": "./tsconfig/node/tsconfig.json",
   "compilerOptions": {
     "rootDir": "${configDir}/src",
-    "baseUrl": "${configDir}/src"
+    "types": ["node"]
   },
   "include": [
     "${configDir}/src/**/*"

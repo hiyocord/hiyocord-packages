@@ -38,11 +38,10 @@ export type GetOptionByName<
   ? APIApplicationCommandInteractionDataOption<InteractionType.ApplicationCommand> & {
       type: Option[Name]["type"];
     }
-  :
-      | undefined
-      | (APIApplicationCommandInteractionDataOption<InteractionType.ApplicationCommand> & {
-          type: Option[Name]["type"];
-        });
+  : | undefined
+    | (APIApplicationCommandInteractionDataOption<InteractionType.ApplicationCommand> & {
+        type: Option[Name]["type"];
+      });
 
 export type ChatInputApplicationCommandInteractionWrapper<
   Option extends ApplicationCommandOption,
