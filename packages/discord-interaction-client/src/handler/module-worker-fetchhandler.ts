@@ -175,12 +175,15 @@ export const fetchHandler = (resolver: InteractionHandlerResolver) => {
     };
     switch (body.type) {
       case InteractionType.Ping:
-        return new Response(JSON.stringify(createBuilder(body).build()), {
-          status: 200,
-          headers: {
-            "Content-Type": "application/json",
+        return new Response(
+          JSON.stringify(createBuilder(body).build().response),
+          {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json",
+            },
           },
-        });
+        );
       case InteractionType.ApplicationCommand:
         return await fetchApplicationCommand(resolver, { body, ...param });
       case InteractionType.MessageComponent:

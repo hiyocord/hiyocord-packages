@@ -3,6 +3,7 @@ import type { InteractionDefinition } from "../handler/registry/registry";
 import type { MessageComponentMetadata } from "../metadata/message-component";
 import type { BlankEnv } from "../types";
 import type { MessageComponentHandler } from "../handler/message-component";
+import { createMessageComponentInteractionWrapper } from "../wrapper";
 
 export class MessageComponent<Env extends BlankEnv> {
   constructor(private metadata: MessageComponentMetadata) {}
@@ -11,13 +12,16 @@ export class MessageComponent<Env extends BlankEnv> {
     return {
       type: InteractionType.MessageComponent,
       metadata: this.metadata,
-      handler: handler,
-    } satisfies InteractionDefinition<InteractionType.MessageComponent>;
+      handler: (component, context) =>
+        handler(createMessageComponentInteractionWrapper(component), context),
+    } satisfies InteractionDefinition<InteractionType.MessageComponent, Env>;
   }
 }
 
-export const createMessageComponent = (customId: string) => {
-  return new MessageComponent({
+export const createMessageComponent = <Env extends BlankEnv = BlankEnv>(
+  customId: string,
+) => {
+  return new MessageComponent<Env>({
     type: InteractionType.MessageComponent,
     customId,
   });
